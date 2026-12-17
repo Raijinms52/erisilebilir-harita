@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erişilebilir Mekân Haritası</title>
+
+    <!-- Leaflet CSS önce yüklenir, kendi stilin onu ezebilsin -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <span class="logo" aria-hidden="true">♿</span>
+            <div>
+                <h1>Erişilebilir Mekân Haritası</h1>
+                <p>Herkes için daha erişilebilir bir dünya.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <aside class="sidebar" aria-label="Mekân arama ve filtreler">
+
+            <h2>Mekân Ara</h2>
+
+            <label for="searchInput" class="field-label">Mekân adı</label>
+            <input type="text" id="searchInput" placeholder="Örn. Kütüphane">
+
+            <fieldset>
+                <legend>Erişilebilirlik Filtreleri</legend>
+
+                <label>
+                    <input type="checkbox" id="rampFilter">
+                    Rampa bulunuyor
+                </label>
+
+                <label>
+                    <input type="checkbox" id="elevatorFilter">
+                    Asansör bulunuyor
+                </label>
+
+                <label>
+                    <input type="checkbox" id="toiletFilter">
+                    Engelli tuvaleti bulunuyor
+                </label>
+            </fieldset>
+
+            <button id="filterButton" type="button">Filtrele</button>
+
+            <div id="placeList" aria-live="polite">
+                <h3>Mekânlar</h3>
+                <p>Haritadaki mekânları inceleyebilirsin.</p>
+            </div>
+
+            <div id="placeDetails" aria-live="polite">
+                <h3>Mekân Detayları</h3>
+                <p>Detaylarını görmek için bir mekân seç.</p>
+            </div>
+
+        </aside>
+
+        <section class="map-section" aria-label="Mekân haritası">
+            <div id="map"></div>
+        </section>
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
